@@ -368,6 +368,26 @@ def edge_browser(network_proxy):
     manager.stop()
 
 
+def _watch_page_load(page):
+    """Collects what goes wrong while a page loads, and the requests still open: printed when the load times out.
+    URLs are cut at "?", so the access token stays out of the log."""
+    problems, open_requests = [], {}
+
+    def path(request):
+        return request.url.split("?", 1)[0]
+
+    page.on("pageerror", lambda error: problems.append(f"page error: {error}"))
+    page.on("console", lambda message: message.type == "error" and problems.append(f"console: {message.text}"))
+    page.on("request", lambda request: open_requests.update({request: path(request)}))
+    page.on("requestfinished", lambda request: open_requests.pop(request, None))
+    page.on("requestfailed", lambda request: (open_requests.pop(request, None),
+                                              problems.append(f"request failed: {path(request)} ({request.failure})")))
+    page.on("response", lambda response: response.status >= 400
+            and problems.append(f"HTTP {response.status}: {path(response.request)}"))
+    return lambda: (f"page load problems: {problems or 'none'}; "
+                    f"requests still open: {sorted(open_requests.values()) or 'none'}")
+
+
 @pytest.fixture
 def editor_page(editor_server, edge_browser):
     """דף חדש (context נקי - localStorage ריק) עם עורך-העל כבר נבחר."""
@@ -385,6 +405,7 @@ def editor_page(editor_server, edge_browser):
         # 31.10.2026: שרת הבדיקה הוא התקנה בעברית - נשמר מראש, כדי שהדף לא יוסתר עד ש-/api/settings/style עונה (00-head.html)
         context.add_init_script("try { if (localStorage.getItem('uiLang') === null) localStorage.setItem('uiLang', 'he'); } catch (e) {}")
         page = context.new_page()
+        load_report = _watch_page_load(page)
         page.goto(f"{editor_server['base_url']}/?token={editor_server['web_app'].ACCESS_TOKEN}")
         # state מוגדר ב-let ברמה העליונה (לא window.state) - נגיש בשם ישיר בלבד.
         page.wait_for_function("() => typeof state !== 'undefined' && state.scripts && state.scripts.length > 0", timeout=20000)
@@ -397,6 +418,8 @@ def editor_page(editor_server, edge_browser):
         # כל ה-threads מראה מה השרת עשה כשלא הגיב - לאבחון תקיעה עתידית.
         import faulthandler
         import sys
+        if "load_report" in locals():
+            print(load_report(), file=sys.stderr, flush=True)
         faulthandler.dump_traceback(file=sys.stderr, all_threads=True)
         context.close()
         raise
