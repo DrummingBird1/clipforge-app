@@ -66,6 +66,7 @@ def test_the_release_checks_and_attaches_sha256sums_and_puts_the_hash_in_the_not
     assert notes.startswith("### Security\n- a fix") and "old" not in notes
     assert "ab" * 32 in notes and "ClipForge-9.9.9-win64.zip" in notes
     assert "gh attestation verify ClipForge-9.9.9-win64.zip --repo DrummingBird1/clipforge-app" in notes
+    assert "built with the help of AI and reviewed by the developer" in notes
     # 17.11.2026 (2.0.1): צילומי המסך של ה-changelog מקושרים בנתיב בתוך הריפו; בעמוד ה-Release הם מופנים לקבצים של ה-tag
     assert "![The screen](https://raw.githubusercontent.com/DrummingBird1/clipforge-app/v9.9.9/docs/images/recording.png)" in notes
     assert "[the docs](https://example.invalid/x)" in notes
