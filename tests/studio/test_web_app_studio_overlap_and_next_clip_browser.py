@@ -10,10 +10,16 @@ import pytest
 pytestmark = pytest.mark.filterwarnings("ignore::DeprecationWarning")
 
 LOADED = "() => !!(window.__uiLazyLoaded && window.__uiLazyLoaded.studio_more)"
-WARN = "() => document.getElementById('veSafeZonesWarn').hidden ? '' : document.getElementById('veSafeZonesWarn').textContent"
-ADD_HANDLE = """([kind, label, x, y, index]) => { const h = document.createElement('div'); h.className = 've-drag-handle';
-  Object.assign(h.dataset, {kind, label, x: String(x), y: String(y)}); if (index !== null) h.dataset.index = String(index);
-  document.getElementById('veDragHandles').appendChild(h); }"""
+# Adds the handles, runs the check and reads the warning in one task of the page. The editor redraws the handles from the
+# fields after a debounce ("ve:derived-cards"), and a redraw between separate calls removed the fake handles (seen in CI).
+CHECK_WITH_HANDLES = """(handles) => {
+  for (const [kind, label, x, y, index] of handles) { const h = document.createElement('div'); h.className = 've-drag-handle';
+    Object.assign(h.dataset, {kind, label, x: String(x), y: String(y)}); if (index !== null) h.dataset.index = String(index);
+    document.getElementById('veDragHandles').appendChild(h); }
+  _veCheckHandlesInSafeZones();
+  const warn = document.getElementById('veSafeZonesWarn');
+  return warn.hidden ? '' : warn.textContent;
+}"""
 
 
 @pytest.fixture
@@ -29,19 +35,16 @@ def studio(editor_page):
 def test_a_logo_partly_under_the_side_buttons_is_flagged(studio):
     page = studio
     page.evaluate("() => { document.getElementById('veSafeZones').value = 'shorts'; }")
-    page.evaluate(ADD_HANDLE, ["logo", "🖼️ לוגו", 0.80, 0.6, None])   # המרכז ב-0.80, האזור מ-0.86 - הלוגו ברוחב 15% נכנס אליו
-    page.evaluate("() => _veCheckHandlesInSafeZones()")
-    assert 'לוגו מתחת ל"לייק / תגובה / שיתוף"' in page.evaluate(WARN)                   # קודם: לפי המרכז - בלי אזהרה
+    warning = page.evaluate(CHECK_WITH_HANDLES, [["logo", "🖼️ לוגו", 0.80, 0.6, None]])   # המרכז ב-0.80, האזור מ-0.86 - הלוגו ברוחב 15% נכנס אליו
+    assert 'לוגו מתחת ל"לייק / תגובה / שיתוף"' in warning                                # קודם: לפי המרכז - בלי אזהרה
 
 
 def test_a_logo_over_a_text_layer_is_flagged_on_the_preview_and_in_the_warnings(studio):
     page = studio
     page.evaluate("""() => _applyVideoEditorFields({watermark_path: 'C:\\\\logo.png', watermark_position: 'top-right', watermark_x: null, watermark_y: null,
       layers: [{type: 'text', text: 'שלום עולם', position: 'top-right', font_size: 48, start: 0, end: null}]})""")
-    page.evaluate(ADD_HANDLE, ["logo", "🖼️ לוגו", 0.915, 0.15, None])
-    page.evaluate(ADD_HANDLE, ["layer", "🔤 שלום עולם", 0.86, 0.07, 0])
-    page.evaluate("() => _veCheckHandlesInSafeZones()")
-    assert "הלוגו מכסה: 🔤 שלום עולם" in page.evaluate(WARN)                                  # קודם: אין אזהרת חפיפה
+    warning = page.evaluate(CHECK_WITH_HANDLES, [["logo", "🖼️ לוגו", 0.915, 0.15, None], ["layer", "🔤 שלום עולם", 0.86, 0.07, 0]])
+    assert "הלוגו מכסה: 🔤 שלום עולם" in warning                                              # קודם: אין אזהרת חפיפה
     assert page.evaluate("() => _veEvaluateRules().some(rule => rule.msg.startsWith('הלוגו מכסה טקסט או שכבה'))")
     page.evaluate("() => _applyVideoEditorFields({layers: [{type: 'text', text: 'שלום עולם', position: 'bottom-left', font_size: 48, start: 0, end: null}]})")
     assert not page.evaluate("() => _veEvaluateRules().some(rule => rule.msg.startsWith('הלוגו מכסה'))")   # בפינה אחרת - בסדר
