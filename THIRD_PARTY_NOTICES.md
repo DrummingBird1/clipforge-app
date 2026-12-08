@@ -141,6 +141,15 @@ These are not in the repository; `dev/build_portable.py` adds them to `ClipForge
 | wrapt | 2.5.0 | BSD-2-Clause |
 | yarl | 1.25.1 | Apache-2.0 |
 
+### Native libraries that come inside these packages
+
+Some wheels carry compiled libraries of their own, which the package's declared license does not describe:
+
+- **av** (`av.libs/`) - FFmpeg libraries and codecs, among them **x264** and **x265**, which are GPL.
+- **ctranslate2** - **Intel OpenMP Runtime** (`libiomp5md.dll`), Copyright Intel Corporation, under Intel's own
+  terms. The wheel also carries NVIDIA cuDNN, which is **not** shipped in the portable package.
+- **numpy** and **pandas** (`*.libs/`) - OpenBLAS (BSD) and Microsoft Visual C++ runtime files.
+
 ### Copyleft components, and what that means here
 
 - **certifi** - Mozilla Public License 2.0 (MPL 2.0). Shipped unmodified as a separate Python package; its source is on PyPI and its license is in

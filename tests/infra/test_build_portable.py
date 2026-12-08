@@ -360,3 +360,12 @@ def test_the_launcher_does_not_open_something_that_is_not_this_version():
     assert "earlier" in launcher.already_running_text("en", {"clipforge": True, "version": ""}, "2.0.1")   # 2.0.0 לא דיווח גרסה
     assert "8878" in launcher.already_running_text("en", {"clipforge": False, "version": ""}, "2.0.1")
     assert launcher.running_app(port=1, timeout=0.2) == {"clipforge": False, "version": ""}
+
+
+def test_nvidias_cudnn_stays_out_of_the_package(tmp_path):
+    env, dest = tmp_path / "env", tmp_path / "dest"
+    (env / "ctranslate2").mkdir(parents=True)
+    for name in ("ctranslate2.dll", "cudnn64_9.dll", "libiomp5md.dll"):
+        (env / "ctranslate2" / name).write_bytes(b"x")
+    bp.copy_site_packages(str(env), str(dest))
+    assert sorted(p.name for p in (dest / "ctranslate2").iterdir()) == ["ctranslate2.dll", "libiomp5md.dll"]
