@@ -97,5 +97,6 @@ jobs:
           print("PowerShell: `Get-FileHash .\\" + name + "` - the hash must match.")
           print(f"\nBuilt by GitHub Actions from this tag: `gh attestation verify {name} --repo {os.environ['GITHUB_REPOSITORY']}`")
           print("\nClipForge was built with the help of AI and reviewed by the developer.")
+          print(f"\n[Code signing policy](https://github.com/{os.environ['GITHUB_REPOSITORY']}/blob/main/docs/code_signing_policy.md)")
           EOF
           gh release create "$GITHUB_REF_NAME" dist/ClipForge-*-win64.zip dist/SHA256SUMS.txt --title "ClipForge $GITHUB_REF_NAME" --notes-file release_notes.md

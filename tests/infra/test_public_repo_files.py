@@ -91,3 +91,17 @@ def test_the_readmes_and_the_winget_page_say_the_app_was_built_with_ai_help():
                          ("README.he.md", "נבנתה בעזרת AI ונסקרה בידי המפתח")):
         with open(os.path.join(PROJECT_ROOT, readme), encoding="utf-8") as f:
             assert line in f.read(), readme
+
+
+def test_the_code_signing_policy_is_linked_from_the_readmes_and_the_site():
+    """The page SignPath Foundation asks for: linked under that name from the home page and the docs site."""
+    with open(os.path.join(PROJECT_ROOT, "docs", "code_signing_policy.md"), encoding="utf-8") as f:
+        policy = f.read()
+    for heading in ("# Code signing policy", "## What gets signed", "## Team and roles", "## Privacy"):
+        assert heading in policy, heading
+    for page in ("README.md", "README.he.md"):
+        with open(os.path.join(PROJECT_ROOT, page), encoding="utf-8") as f:
+            text = f.read()
+        assert "## Code signing policy" in text and "(docs/code_signing_policy.md)" in text, page
+    with open(os.path.join(PROJECT_ROOT, "mkdocs.yml"), encoding="utf-8") as f:
+        assert "code_signing_policy.md" in f.read()

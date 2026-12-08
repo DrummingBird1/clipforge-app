@@ -181,6 +181,11 @@ scoop install clipforge
 
 </details>
 
+## Code signing policy
+
+הגרסאות עדיין לא חתומות. איך החתימה תעבוד, מי מאשר אותה ומה האפליקציה שולחת לרשת:
+[Code signing policy (באנגלית)](docs/code_signing_policy.md).
+
 ## רישיון
 
 ‏ClipForge מופץ ברישיון MIT, ראו [LICENSE](LICENSE). רכיבים של צד שלישי, כולל ה-ffmpeg שמגיע עם ה-Release, נשארים ברישיונות שלהם, שמפורטים בהודעות שמגיעות איתו.

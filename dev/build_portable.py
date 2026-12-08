@@ -46,6 +46,9 @@ EXCLUDED_DISTS = ("pyautogui", "mouseinfo", "pymsgbox", "pyscreeze", "pytweening
 GOOGLE_DISCOVERY_DIR = os.path.join("googleapiclient", "discovery_cache", "documents")
 GOOGLE_DISCOVERY_KEEP = ("youtube.v3.json", "youtubeAnalytics.v2.json")
 LIBRARY_TEST_DIRS = ("tests", "test")
+# NVIDIA's cuDNN (proprietary license) comes inside the ctranslate2 wheel. Captions run on the CPU (utils/media/captions.py),
+# and ctranslate2 loads and transcribes without it.
+EXCLUDED_LIBRARY_FILES = ("ctranslate2/cudnn64_9.dll",)
 # מההתקנה של Python: רק זמן הריצה. site-packages מגיע מ-uv sync, לא מההתקנה של המפתח
 RUNTIME_SKIP_DIRS = {"site-packages", "test", "tests", "idlelib", "ensurepip", "turtledemo", "__pycache__", "Scripts", "Tools",
                      "Doc", "include", "libs"}
@@ -126,7 +129,7 @@ def excluded_files(site_packages, dists=EXCLUDED_DISTS):
 
 
 def copy_site_packages(env_site, dest_site):
-    skip = excluded_files(env_site)
+    skip = excluded_files(env_site) | {os.path.normcase(os.path.normpath(p)) for p in EXCLUDED_LIBRARY_FILES}
     discovery = os.path.normcase(GOOGLE_DISCOVERY_DIR)
     copied = 0
     for current, dirs, files in os.walk(env_site):

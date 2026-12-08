@@ -179,6 +179,11 @@ Stop ClipForge (tray icon, **Stop server**) and delete its folder. ClipForge doe
 
 </details>
 
+## Code signing policy
+
+Releases are not code signed yet. How signing will work, who approves it and what the app sends
+over the network: [Code signing policy](docs/code_signing_policy.md).
+
 ## License
 
 ClipForge is released under the MIT license; see [LICENSE](LICENSE). Third-party parts, including the ffmpeg that comes with the release, keep their own licenses, listed in the notices that ship with it.
