@@ -27,7 +27,7 @@ Edit, brand and export Shorts, TikToks and YouTube videos from your browser, wit
 - ⚡ **Fast with a graphics card, fine without.** Exports use the card's encoder (NVIDIA, AMD or Intel) when there is one, and the CPU when there isn't.
 - 🧰 **Nothing to install.** Unzip it, double-click `ClipForge.vbs`, and it opens in your browser. Delete the folder to remove it.
 - 🆓 **Free and open source.** MIT license.
-- 🤝 **Built with AI help.** ClipForge was built with the help of AI tools and tested by the developer.
+- 🤝 **Built with AI help.** ClipForge was built with the help of AI and reviewed by the developer.
 
 ## What it does
 
