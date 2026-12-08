@@ -77,3 +77,17 @@ def test_the_readmes_install_from_the_scoop_bucket_and_releasing_updates_it():
         development = f.read()
     releasing = development[development.index("### Releasing a new version"):development.index("### CI and security workflows")]
     assert f"({bucket})" in releasing and "bucket/clipforge.json" in releasing and "SHA256SUMS.txt" in releasing
+
+
+def test_the_readmes_and_the_winget_page_say_the_app_was_built_with_ai_help():
+    """The disclosure is visible on every page that offers the download (the release notes: test_release_workflow.py)."""
+    path = os.path.join(PROJECT_ROOT, "dev", "make_winget_manifest.py")
+    loader = importlib.machinery.SourceFileLoader("make_winget_manifest", path)
+    module = importlib.util.module_from_spec(importlib.util.spec_from_loader("make_winget_manifest", loader))
+    loader.exec_module(module)
+    locale = module.manifests("9.9.9", "ab" * 32)["DrummingBird1.ClipForge.locale.en-US.yaml"]
+    assert yaml.safe_load(locale)["Description"] == "ClipForge was built with the help of AI tools and tested by the developer."
+    for readme, line in (("README.md", "built with the help of AI tools and tested by the developer"),
+                         ("README.he.md", "נבנתה בעזרת כלי AI ונבדקה בידי המפתח")):
+        with open(os.path.join(PROJECT_ROOT, readme), encoding="utf-8") as f:
+            assert line in f.read(), readme
