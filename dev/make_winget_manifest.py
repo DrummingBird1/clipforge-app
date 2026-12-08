@@ -38,7 +38,7 @@ def manifests(version, sha256):
             + f"PackageLocale: en-US\nPublisher: {PUBLISHER}\nPublisherUrl: https://github.com/{PUBLISHER}\n"
             + f"PackageName: ClipForge\nPackageUrl: {REPO_URL}\nLicense: MIT\nLicenseUrl: {REPO_URL}/blob/main/LICENSE\n"
             + "ShortDescription: Record, edit and publish gameplay clips and data videos - a local video studio in the browser.\n"
-            + "Description: ClipForge was built with the help of AI tools and tested by the developer.\n"
+            + "Description: ClipForge was built with the help of AI and reviewed by the developer.\n"
             + "Tags:\n- video\n- video-editor\n- gaming\n- shorts\n- obs\n- ffmpeg\n"
             + f"ReleaseNotesUrl: {REPO_URL}/releases/tag/v{version}\n"
             + "ManifestType: defaultLocale\n" + tail),
