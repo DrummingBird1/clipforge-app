@@ -7,6 +7,8 @@ repo_url: https://github.com/DrummingBird1/clipforge-app
 repo_name: DrummingBird1/clipforge-app
 edit_uri: edit/main/docs/
 
+copyright: 'Made by Solvaris · <a href="https://solvaris-website.vercel.app">More games, extensions and tools</a>'
+
 docs_dir: docs
 exclude_docs: |
   handoff/
