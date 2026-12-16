@@ -216,6 +216,6 @@ scoop install clipforge
 
 הרצה מקוד המקור, טסטים ומבנה הקוד: [docs/development.md](docs/development.md). מה מתוכנן בהמשך: [ROADMAP.md](ROADMAP.md) (באנגלית).
 
-[by Solvaris](https://solvaris-website.pages.dev/he/projects/clipforge/) · [עוד משחקים, תוספים וכלים](https://solvaris-website.vercel.app/he/)
+[by Solvaris](https://solvaris-website.pages.dev/he/projects/clipforge/) · [עוד משחקים, תוספים וכלים](https://solvaris-website.pages.dev/he/)
 
 </div>

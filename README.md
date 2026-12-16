@@ -215,4 +215,4 @@ ClipForge is released under the MIT license; see [LICENSE](LICENSE). Third-party
 
 Running from source, tests and the code layout: [docs/development.md](docs/development.md). What's planned next: [ROADMAP.md](ROADMAP.md).
 
-[by Solvaris](https://solvaris-website.pages.dev/projects/clipforge/) · [More games, extensions and tools](https://solvaris-website.vercel.app)
+[by Solvaris](https://solvaris-website.pages.dev/projects/clipforge/) · [More games, extensions and tools](https://solvaris-website.pages.dev/)
