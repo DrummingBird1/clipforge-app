@@ -38,8 +38,8 @@ in these cases:
 
 - When it opens, it asks the GitHub API whether a newer version exists
   ([GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)).
-- The first time you use captions, it downloads a speech-to-text model from Hugging Face
-  ([privacy policy](https://huggingface.co/privacy)).
+- When you use captions, it asks Hugging Face for the speech-to-text model: it downloads it the first time and checks it
+  for changes later ([privacy policy](https://huggingface.co/privacy)).
 
 **When you ask for it in the data videos editor**
 
@@ -55,6 +55,7 @@ in these cases:
 | Discord bot and Discord notifications | Messages and the clips you send | [Discord privacy policy](https://discord.com/privacy) |
 | Twitch clip import | Requests for your channel's clips | [Twitch privacy notice](https://www.twitch.tv/p/legal/privacy-notice/) |
 | Steam monitor (part of the Discord bot) | The game and Steam IDs you configure | [Steam privacy policy](https://store.steampowered.com/privacy_agreement/) |
+| RSS monitor (part of the Discord bot) | Requests to the feeds you add | Each feed's own site |
 | TikTok publishing (needs the separate `tiktok-uploader` tool, not included) | The video you publish | TikTok's terms and privacy policy |
 
 OBS control and the optional local AI model (Ollama) talk to programs on your own computer.

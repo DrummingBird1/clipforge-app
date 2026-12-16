@@ -120,9 +120,32 @@ Keys go in a text file named `.env` in the ClipForge folder, one per line, for e
 
 ## Privacy
 
-- Everything runs on your PC. Your videos, projects and settings stay in the ClipForge folder (`data/` and `workspace/`).
-- The browser screen is served on `127.0.0.1` (localhost) only, and it needs an access token that changes every time ClipForge starts. Opening it from your phone or your local network is off until you turn it on.
-- ClipForge goes online only for the features you set up (Gemini, YouTube, Discord, Twitch), to check GitHub for a new version, and to download a speech-to-text model the first time you use captions.
+ClipForge needs no account and has no analytics or telemetry of its own.
+
+**Kept on your PC**
+
+- Videos, outputs, projects and settings: `workspace/` and `data/` in the ClipForge folder (a winget install keeps them in `%LOCALAPPDATA%\ClipForge`), or an export folder you pick.
+- Keys and sign-ins for optional features: files in the ClipForge folder (`.env`, `client_secret.json`, `youtube_token.json`, `tiktok_cookies.txt`) or Windows Credential Manager. The speech-to-text model sits in the Hugging Face cache in your user folder.
+
+**Sent over the internet**
+
+| When | To | What |
+|---|---|---|
+| Every time ClipForge opens | GitHub | A request for the latest version number |
+| Captions | Hugging Face | A request for the speech-to-text model: downloaded the first time, checked for changes later. Your audio and video are not sent |
+| AI titles, clip judging and narration drafts, with your Gemini key | Google | Still frames from your clips, and text |
+| YouTube, TikTok or Discord, once you set them up | That service | The videos you publish or send, their details and messages; channel stats are read from YouTube |
+| Twitch import, Steam and RSS monitors, once you set them up | Twitch, Steam, the feeds you add | Your keys, channel name or Steam and game IDs, to fetch clips and news |
+| Data videos, when you ask | World Bank, OECD, Israel's CBS, flagcdn.com, GitHub, or a link you paste | A request to download data, flags or maps |
+
+Each service sees your IP address and handles what it gets under its own terms; they are linked in the
+[code signing policy](docs/code_signing_policy.md#privacy).
+
+**Your video files**
+
+- Editing and rendering happen on your PC. A video leaves it only when you publish or send it, or through an automatic publishing or sharing run that you set up.
+- Edits are saved as new files. Some tools do move originals: the story cutter moves a recording it has processed to `workspace/Processed_Gameplay`, and the approval, renaming and cleanup tools move or rename files when you use or turn them on (duplicates go to the Recycle Bin).
+- The browser screen is served on `127.0.0.1` with an access token that changes at every start. Opening it from your phone (local network or Tailscale) is off until you turn it on.
 
 ## Troubleshooting
 
@@ -192,4 +215,4 @@ ClipForge is released under the MIT license; see [LICENSE](LICENSE). Third-party
 
 Running from source, tests and the code layout: [docs/development.md](docs/development.md). What's planned next: [ROADMAP.md](ROADMAP.md).
 
-Made by Solvaris · [More games, extensions and tools](https://solvaris-website.vercel.app)
+[by Solvaris](https://solvaris-website.pages.dev/projects/clipforge/) · [More games, extensions and tools](https://solvaris-website.vercel.app)
