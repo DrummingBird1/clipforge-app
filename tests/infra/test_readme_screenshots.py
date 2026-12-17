@@ -31,7 +31,7 @@ def test_the_hebrew_readme_shows_the_hebrew_screenshots():
 
 
 # 30.10.2026 (הריפו הציבורי): בראש כל README שורת badges מ-shields.io ומתחתיה GIF ההדגמה (dev/make_demo_gif.py), כל אחד
-# בשפה שלו. ה-badges של הגרסה וההורדות מצביעים על DrummingBird1/clipforge-app. ה-badge של CI בא מ-GitHub עצמו ולא מ-shields.io,
+# בשפה שלו. ה-badges של הגרסה וההורדות מצביעים על solvaris-studio/clipforge-app. ה-badge של CI בא מ-GitHub עצמו ולא מ-shields.io,
 # ולכן הוא לא נספר כאן ונבדק בטסט נפרד, בסוף הקובץ.
 def test_each_readme_opens_with_badges_and_its_demo_gif():
     for readme, gif in (("README.md", "docs/images/demo.gif"), ("README.he.md", "docs/images/he/demo.gif")):
@@ -40,7 +40,7 @@ def test_each_readme_opens_with_badges_and_its_demo_gif():
         assert f"]({gif})" in top and os.path.isfile(os.path.join(PROJECT_ROOT, gif)), readme
         assert os.path.getsize(os.path.join(PROJECT_ROOT, gif)) < 8 * 1024 * 1024
         badges = re.findall(r"\[!\[[^\]]*\]\(https://img\.shields\.io/[^)]+\)\]\(([^)]+)\)", top)
-        assert "https://github.com/DrummingBird1/clipforge-app/releases/latest" in badges and "LICENSE" in badges, readme
+        assert "https://github.com/solvaris-studio/clipforge-app/releases/latest" in badges and "LICENSE" in badges, readme
         shields = re.findall(r"https://img\.shields\.io/[^)\s]+", top)
         assert all("clipforge-app" in s for s in shields if "/github/" in s) and len(shields) == 5, readme
         assert not any("workflow" in s or "actions" in s for s in shields)
@@ -54,7 +54,7 @@ def test_each_readme_links_the_docs_site_and_shows_the_ci_badge():
         site_url = re.search(r"^site_url:\s*(\S+)", f.read(), re.MULTILINE).group(1)
     with open(os.path.join(PROJECT_ROOT, ".github", "workflows", "ci.yml"), encoding="utf-8") as f:
         assert f.read().startswith("name: CI\n")
-    workflow = "https://github.com/DrummingBird1/clipforge-app/actions/workflows/ci.yml"
+    workflow = "https://github.com/solvaris-studio/clipforge-app/actions/workflows/ci.yml"
     for readme in ("README.md", "README.he.md"):
         with open(os.path.join(PROJECT_ROOT, readme), encoding="utf-8") as f:
             top = f.read().split("\n## ", 1)[0]

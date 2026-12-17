@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Security fixes go into the latest release only. Please update to the newest version on the [Releases page](https://github.com/DrummingBird1/clipforge-app/releases/latest) before reporting.
+Security fixes go into the latest release only. Please update to the newest version on the [Releases page](https://github.com/solvaris-studio/clipforge-app/releases/latest) before reporting.
 
 ## Reporting a vulnerability
 

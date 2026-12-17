@@ -37,5 +37,5 @@ ClipForge 2.0.1 is the current release (2026-11-17). It added the Recording scre
 
 ## Get involved
 
-- Ideas and votes: [Discussions → Ideas](https://github.com/DrummingBird1/clipforge-app/discussions/categories/ideas).
-- Want to help? Look for issues labeled [good first issue](https://github.com/DrummingBird1/clipforge-app/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22), and see [CONTRIBUTING.md](CONTRIBUTING.md) to get started.
+- Ideas and votes: [Discussions → Ideas](https://github.com/solvaris-studio/clipforge-app/discussions/categories/ideas).
+- Want to help? Look for issues labeled [good first issue](https://github.com/solvaris-studio/clipforge-app/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22), and see [CONTRIBUTING.md](CONTRIBUTING.md) to get started.

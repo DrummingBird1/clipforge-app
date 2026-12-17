@@ -33,7 +33,7 @@ def default_out():
 
 
 
-REPO = "github.com/DrummingBird1/clipforge-app"
+REPO = "github.com/solvaris-studio/clipforge-app"
 TITLES = ["1. Start here", "2. Pick your clips", "3. Run it", "4. Shorts and publishing targets", "5. Data videos",
           "6. Every output in one place", "7. On your phone"]
 MAX_WAIT_SECONDS = 2.0   # המתנה לרינדור מתקצרת לכל היותר לזה

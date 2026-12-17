@@ -31,8 +31,8 @@ def test_the_issue_forms_are_valid_and_security_goes_to_the_private_form():
         config = yaml.safe_load(f)
     assert config["blank_issues_enabled"] is False
     links = {link["name"]: link["url"] for link in config["contact_links"]}
-    assert links["Report a security problem"].startswith("https://github.com/DrummingBird1/clipforge-app/security/")
-    assert links["Questions and ideas"] == "https://github.com/DrummingBird1/clipforge-app/discussions"   # שאלות ורעיונות -> Discussions
+    assert links["Report a security problem"].startswith("https://github.com/solvaris-studio/clipforge-app/security/")
+    assert links["Questions and ideas"] == "https://github.com/solvaris-studio/clipforge-app/discussions"   # שאלות ורעיונות -> Discussions
 
 
 def test_the_social_preview_is_the_size_github_asks_for():
@@ -57,7 +57,7 @@ def test_the_roadmap_is_there_points_to_the_public_repository_and_the_readmes_li
     for heading in ("## Studio", "## Data videos", "## Performance", "## Distribution"):
         assert heading in roadmap, heading
     github_links = re.findall(r"https://github\.com/[^\s)]+", roadmap)
-    assert github_links and all(link.startswith("https://github.com/DrummingBird1/clipforge-app/") for link in github_links)
+    assert github_links and all(link.startswith("https://github.com/solvaris-studio/clipforge-app/") for link in github_links)
     assert "/discussions/categories/ideas" in roadmap and "good+first+issue" in roadmap
     for readme in ("README.md", "README.he.md"):
         with open(os.path.join(PROJECT_ROOT, readme), encoding="utf-8") as f:
@@ -65,8 +65,8 @@ def test_the_roadmap_is_there_points_to_the_public_repository_and_the_readmes_li
 
 
 def test_the_readmes_install_from_the_scoop_bucket_and_releasing_updates_it():
-    """30.10.2026: התקנה עם Scoop מה-bucket הציבורי DrummingBird1/scoop-clipforge, ו-Releasing כולל את עדכון ה-manifest."""
-    bucket = "https://github.com/DrummingBird1/scoop-clipforge"
+    """30.10.2026: התקנה עם Scoop מה-bucket הציבורי solvaris-studio/scoop-clipforge, ו-Releasing כולל את עדכון ה-manifest."""
+    bucket = "https://github.com/solvaris-studio/scoop-clipforge"
     for readme in ("README.md", "README.he.md"):
         with open(os.path.join(PROJECT_ROOT, readme), encoding="utf-8") as f:
             text = f.read()

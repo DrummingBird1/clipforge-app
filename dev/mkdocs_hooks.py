@@ -9,7 +9,7 @@ import re
 from mkdocs.structure.files import File
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REPO = "https://github.com/DrummingBird1/clipforge-app"
+REPO = "https://github.com/solvaris-studio/clipforge-app"
 ROOT_PAGES = {"README.md": "index.md", "CHANGELOG.md": "changelog.md", "ROADMAP.md": "roadmap.md"}
 LINK = re.compile(r"(\]\()([^)\s]+)(\))")
 

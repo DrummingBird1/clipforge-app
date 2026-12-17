@@ -7,11 +7,11 @@
 **A video studio for gameplay clips and data videos, running on your own Windows PC.**<br>
 Edit, brand and export Shorts, TikToks and YouTube videos from your browser, with nothing uploaded anywhere unless you ask for it.
 
-[Download](https://github.com/DrummingBird1/clipforge-app/releases/latest) · [Install with Scoop](#or-with-scoop) · [Your first video](docs/getting_started.md) · [Docs site](https://drummingbird1.github.io/clipforge-app/) · [Roadmap](ROADMAP.md) · [עברית](README.he.md)
+[Download](https://github.com/solvaris-studio/clipforge-app/releases/latest) · [Install with Scoop](#or-with-scoop) · [Your first video](docs/getting_started.md) · [Docs site](https://solvaris-studio.github.io/clipforge-app/) · [Roadmap](ROADMAP.md) · [עברית](README.he.md)
 
-[![Latest release](https://img.shields.io/github/v/release/DrummingBird1/clipforge-app)](https://github.com/DrummingBird1/clipforge-app/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/DrummingBird1/clipforge-app/total)](https://github.com/DrummingBird1/clipforge-app/releases)
-[![CI](https://github.com/DrummingBird1/clipforge-app/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DrummingBird1/clipforge-app/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/solvaris-studio/clipforge-app)](https://github.com/solvaris-studio/clipforge-app/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/solvaris-studio/clipforge-app/total)](https://github.com/solvaris-studio/clipforge-app/releases)
+[![CI](https://github.com/solvaris-studio/clipforge-app/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/solvaris-studio/clipforge-app/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 ![Platform: Windows](https://img.shields.io/badge/platform-Windows-0078D6)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB)
@@ -83,7 +83,7 @@ There's no installer and no admin rights are needed. Everything stays in that fo
 If you use [Scoop](https://scoop.sh):
 
 ```powershell
-scoop bucket add clipforge https://github.com/DrummingBird1/scoop-clipforge
+scoop bucket add clipforge https://github.com/solvaris-studio/scoop-clipforge
 scoop install clipforge
 ```
 

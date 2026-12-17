@@ -12,7 +12,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PACKAGE_ID = "DrummingBird1.ClipForge"
 PUBLISHER = "DrummingBird1"
-REPO_URL = "https://github.com/DrummingBird1/clipforge-app"
+REPO_URL = "https://github.com/solvaris-studio/clipforge-app"
 MANIFEST_VERSION = "1.10.0"
 
 

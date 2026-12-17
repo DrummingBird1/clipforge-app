@@ -7,7 +7,7 @@
 
 # 30.10.2026: הגרסאות יוצאות בריפו הציבורי (עד 2.0.0 יוצא מריפו פיתוח נפרד; release.yml בונה בו את ה-zip). הריפו הפרטי
 # DrummingBird1/clipforge נשאר לפיתוח, ו-apply_update מושך מה-origin של העותק עצמו, לא מכאן
-REPO = "DrummingBird1/clipforge-app"
+REPO = "solvaris-studio/clipforge-app"
 RELEASES_PAGE_URL = f"https://github.com/{REPO}/releases/latest"
 
 # 30.10.2026: החבילה הניידת (dev/build_portable.py) כותבת את הקובץ הזה בשורש שלה. שם אין git ואין uv - מעדכנים בהורדת

@@ -159,12 +159,12 @@ def test_the_build_script_needs_nothing_outside_the_standard_library():
 
 def test_the_portable_marker_constants_live_in_a_module_without_dependencies():
     from utils.shared import release_info, update_checker
-    assert (release_info.PORTABLE_MARKER, release_info.REPO) == ("portable.json", "DrummingBird1/clipforge-app")
-    assert release_info.RELEASES_PAGE_URL == "https://github.com/DrummingBird1/clipforge-app/releases/latest"
+    assert (release_info.PORTABLE_MARKER, release_info.REPO) == ("portable.json", "solvaris-studio/clipforge-app")
+    assert release_info.RELEASES_PAGE_URL == "https://github.com/solvaris-studio/clipforge-app/releases/latest"
     # הקוד הקיים (web_app, הטסטים) קורא אותם דרך update_checker - אותם ערכים בדיוק
     assert update_checker.PORTABLE_MARKER == release_info.PORTABLE_MARKER
     assert update_checker.RELEASES_PAGE_URL == release_info.RELEASES_PAGE_URL and update_checker.REPO == release_info.REPO
-    assert update_checker._RELEASES_API_URL == "https://api.github.com/repos/DrummingBird1/clipforge-app/releases/latest"
+    assert update_checker._RELEASES_API_URL == "https://api.github.com/repos/solvaris-studio/clipforge-app/releases/latest"
 
 
 def test_the_launcher_isolates_the_packages_python_from_the_users_settings():

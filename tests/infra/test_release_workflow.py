@@ -61,13 +61,13 @@ def test_the_release_checks_and_attaches_sha256sums_and_puts_the_hash_in_the_not
     (tmp_path / "dist").mkdir()
     (tmp_path / "dist" / "SHA256SUMS.txt").write_text("ab" * 32 + "  ClipForge-9.9.9-win64.zip\n", encoding="utf-8")
     notes = subprocess.run([sys.executable, "-c", script], cwd=tmp_path, env={**os.environ, "GITHUB_REF_NAME": "v9.9.9",
-                                                                     "GITHUB_REPOSITORY": "DrummingBird1/clipforge-app"},
+                                                                     "GITHUB_REPOSITORY": "solvaris-studio/clipforge-app"},
                            capture_output=True, text=True, check=True).stdout
     assert notes.startswith("### Security\n- a fix") and "old" not in notes
     assert "ab" * 32 in notes and "ClipForge-9.9.9-win64.zip" in notes
-    assert "gh attestation verify ClipForge-9.9.9-win64.zip --repo DrummingBird1/clipforge-app" in notes
+    assert "gh attestation verify ClipForge-9.9.9-win64.zip --repo solvaris-studio/clipforge-app" in notes
     assert "built with the help of AI and reviewed by the developer" in notes
-    assert "[Code signing policy](https://github.com/DrummingBird1/clipforge-app/blob/main/docs/code_signing_policy.md)" in notes
+    assert "[Code signing policy](https://github.com/solvaris-studio/clipforge-app/blob/main/docs/code_signing_policy.md)" in notes
     # 17.11.2026 (2.0.1): צילומי המסך של ה-changelog מקושרים בנתיב בתוך הריפו; בעמוד ה-Release הם מופנים לקבצים של ה-tag
-    assert "![The screen](https://raw.githubusercontent.com/DrummingBird1/clipforge-app/v9.9.9/docs/images/recording.png)" in notes
+    assert "![The screen](https://raw.githubusercontent.com/solvaris-studio/clipforge-app/v9.9.9/docs/images/recording.png)" in notes
     assert "[the docs](https://example.invalid/x)" in notes

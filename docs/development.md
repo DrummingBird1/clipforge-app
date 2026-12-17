@@ -398,7 +398,7 @@ development repository and no export step.
    `.github/workflows/release.yml`, which checks that the tag matches the version, builds the portable zip with the
    pinned FFmpeg (`dev/build_portable.py`), and creates the GitHub Release with the zip, `SHA256SUMS.txt` and the
    `CHANGELOG.md` section, with the zip's SHA-256 in the notes.
-5. Scoop bucket, [DrummingBird1/scoop-clipforge](https://github.com/DrummingBird1/scoop-clipforge): its
+5. Scoop bucket, [solvaris-studio/scoop-clipforge](https://github.com/solvaris-studio/scoop-clipforge): its
    **Update manifest** workflow checks every six hours for a newer Release (drafts and pre-releases are ignored). It
    downloads the zip, compares its SHA-256 with the Release's `SHA256SUMS.txt`, and opens a pull request that changes
    `version`, `url`, `hash` and `extract_dir` in `bucket/clipforge.json`. Review and merge that pull request. To skip
@@ -425,7 +425,7 @@ To try the zip before tagging, run `uv run python dev/build_portable.py`. Keep t
 the build's staging folder sits under it, and a deep one makes Windows fail to load the packaged Python's DLLs.
 
 Each Release also carries a build-provenance attestation for the zip and `SHA256SUMS.txt`
-(`actions/attest-build-provenance`); `gh attestation verify <zip> --repo DrummingBird1/clipforge-app` checks that a
+(`actions/attest-build-provenance`); `gh attestation verify <zip> --repo solvaris-studio/clipforge-app` checks that a
 download was built by this repository's workflow from its tag.
 
 ### CI and security workflows

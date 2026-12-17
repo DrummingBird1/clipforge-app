@@ -63,4 +63,4 @@ OBS control and the optional local AI model (Ollama) talk to programs on your ow
 ## Reporting a problem
 
 If a signed file behaves in a way this page does not describe, report it privately through the
-[security page](https://github.com/DrummingBird1/clipforge-app/security/advisories/new).
+[security page](https://github.com/solvaris-studio/clipforge-app/security/advisories/new).

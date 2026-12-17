@@ -2,9 +2,9 @@
 # README.md, CHANGELOG.md and ROADMAP.md come from the repository root through dev/mkdocs_hooks.py.
 site_name: ClipForge
 site_description: A local video studio for Windows - edit, brand and export gameplay clips and data videos from your browser.
-site_url: https://drummingbird1.github.io/clipforge-app/
-repo_url: https://github.com/DrummingBird1/clipforge-app
-repo_name: DrummingBird1/clipforge-app
+site_url: https://solvaris-studio.github.io/clipforge-app/
+repo_url: https://github.com/solvaris-studio/clipforge-app
+repo_name: solvaris-studio/clipforge-app
 edit_uri: edit/main/docs/
 
 copyright: 'Made by Solvaris · <a href="https://solvaris-website.pages.dev/">More games, extensions and tools</a>'

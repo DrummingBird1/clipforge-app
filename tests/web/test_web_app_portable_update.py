@@ -29,4 +29,4 @@ def test_the_portable_package_reports_portable_and_refuses_git_pull(monkeypatch,
 
 def test_new_versions_come_from_the_public_repository():
     """30.10.2026: הגרסאות יוצאות ב-DrummingBird1/clipforge-app; הריפו הפרטי clipforge לא מפרסם Releases."""
-    assert web_app.RELEASES_PAGE_URL == "https://github.com/DrummingBird1/clipforge-app/releases/latest"
+    assert web_app.RELEASES_PAGE_URL == "https://github.com/solvaris-studio/clipforge-app/releases/latest"

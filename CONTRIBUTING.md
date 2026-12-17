@@ -17,7 +17,7 @@ Requirements:
 - FFmpeg on `PATH`, or in `ffmpeg/bin/` next to the code. The code uses `libx264`, `vidstab`, `zscale` and `drawtext`, so a "full" or "essentials" GPL build is needed. An NVIDIA GPU is optional.
 
 ```bash
-git clone https://github.com/DrummingBird1/clipforge-app.git
+git clone https://github.com/solvaris-studio/clipforge-app.git
 cd clipforge-app
 uv sync
 uv run python src/entrypoints/web_app.py

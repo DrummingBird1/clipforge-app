@@ -12,7 +12,7 @@ from tests import PROJECT_ROOT
 sys.path.insert(0, os.path.join(PROJECT_ROOT, "dev"))
 import mkdocs_hooks  # noqa: E402
 
-REPO = "https://github.com/DrummingBird1/clipforge-app"
+REPO = "https://github.com/solvaris-studio/clipforge-app"
 
 
 @pytest.mark.parametrize("url, from_root, expected", [

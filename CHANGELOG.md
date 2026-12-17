@@ -173,7 +173,7 @@ A pre-release of 2.0, replaced by 2.0.1 the next day. Everything it had is liste
 - Marking notifications as read no longer stalls the server while the database is busy.
 
 ### Public release
-- Install with Scoop (`scoop bucket add clipforge https://github.com/DrummingBird1/scoop-clipforge`).
+- Install with Scoop (`scoop bucket add clipforge https://github.com/solvaris-studio/scoop-clipforge`).
 - A documentation site (goes live with GitHub Pages), a roadmap, and a script for the demo video.
 - CI, CodeQL and Scorecard workflows, and SHA-pinned actions, ready for the public repository.
 
